@@ -95,6 +95,13 @@ class HashChainTests(unittest.TestCase):
         ledger.append({"event": "two"})
         self.assertFalse(HashChainLedger.verify(list(reversed(ledger.records()))))
 
+    def test_uncommitted_extra_field_rejected(self):
+        ledger = HashChainLedger()
+        ledger.append({"event": "one"})
+        altered = ledger.records()
+        altered[0]["trusted"] = True
+        self.assertFalse(HashChainLedger.verify(altered))
+
 
 if __name__ == "__main__":
     unittest.main()
