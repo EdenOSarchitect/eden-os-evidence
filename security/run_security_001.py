@@ -31,7 +31,7 @@ def main() -> int:
     canonical = json.dumps(report, sort_keys=True, separators=(",", ":")).encode()
     report["report_sha256"] = hashlib.sha256(canonical).hexdigest()
     out = ROOT / "security" / "SECURITY_001_REPORT.json"
-    out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if result.wasSuccessful() else 1
 
