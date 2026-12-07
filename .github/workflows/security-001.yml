@@ -1,0 +1,43 @@
+name: EDEN SECURITY-001
+
+on:
+  push:
+    branches: [main, eden-security-001]
+    paths:
+      - 'security/**'
+      - 'docs/SECURITY_001.md'
+      - 'docs/THREAT_MODEL_SECURITY_001.md'
+      - '.github/workflows/security-001.yml'
+  pull_request:
+    paths:
+      - 'security/**'
+      - 'docs/SECURITY_001.md'
+      - 'docs/THREAT_MODEL_SECURITY_001.md'
+      - '.github/workflows/security-001.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-reference-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile security package
+        run: python -m compileall -q security
+      - name: Run SECURITY-001 tests and emit report
+        run: python security/run_security_001.py
+      - name: Upload security report
+        uses: actions/upload-artifact@v4
+        with:
+          name: eden-security-001-report
+          path: security/SECURITY_001_REPORT.json
+          if-no-files-found: error
+          retention-days: 90
