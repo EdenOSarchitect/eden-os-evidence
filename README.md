@@ -6,7 +6,7 @@
 request -> identify reusable work -> compute or verify a recorded result -> report evidence
 ```
 
-**Start here:** [Run the three-arm local demo](docs/QUICKSTART.md) · [Read the evidence map](docs/EVIDENCE_MAP.md) · [Explore pilot experiments](experiments/) · [Contact EDEN](https://edenrefinery.com/)
+**Start here:** [Run the three-arm local demo](docs/QUICKSTART.md) · [Read the evidence map](docs/EVIDENCE_MAP.md) · [Explore pilot experiments](experiments/) · [Contact EDEN](https://edenrefinery.com/) · [EDEN SECURITY-001](docs/SECURITY_001.md)
 
 ```bash
 python3 experiments/quickstart.py
