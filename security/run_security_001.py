@@ -6,8 +6,6 @@ import hashlib
 import json
 import pathlib
 import platform
-import subprocess
-import sys
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
