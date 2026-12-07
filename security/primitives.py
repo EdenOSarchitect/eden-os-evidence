@@ -169,6 +169,8 @@ class HashChainLedger:
         for index, item in enumerate(records):
             if not isinstance(item, Mapping):
                 return False
+            if set(item) != {"sequence", "previous_hash", "record", "record_hash"}:
+                return False
             if item.get("sequence") != index or item.get("previous_hash") != previous:
                 return False
             digest = item.get("record_hash")
